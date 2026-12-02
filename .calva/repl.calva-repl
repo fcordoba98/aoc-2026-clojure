@@ -120,3 +120,252 @@ clj꞉aoc.day01꞉> 
 clj꞉aoc.day01꞉> 
 (println answer-part-1 answer-part-2)
 clj꞉aoc.day01꞉> 
+(take 5 input)
+clj꞉aoc.day02꞉> 
+(take 5 int-input)
+clj꞉aoc.day02꞉> 
+(def input (slurp "inputs/day02.txt"))
+clj꞉aoc.day02꞉> 
+(take 5 int-input)
+clj꞉aoc.day02꞉> 
+(def int-input (map parse-long (str/split-lines input)))
+clj꞉aoc.day02꞉> 
+(take 5 int-input)
+clj꞉aoc.day02꞉> 
+(take 5 input)
+clj꞉aoc.day02꞉> 
+(mod 3 pattern)
+clj꞉aoc.day02꞉> 
+(mod y pattern)
+clj꞉aoc.day02꞉> 
+(mod pattern{:y} pattern)
+clj꞉aoc.day02꞉> 
+(def pattern {\r 1 \o 2 \y 3 \g 4 \b 5 \v 6})
+clj꞉aoc.day02꞉> 
+(mod pattern{\y} pattern)
+clj꞉aoc.day02꞉> 
+(get pattern \r)
+clj꞉aoc.day02꞉> 
+(seq pattern)
+clj꞉aoc.day02꞉> 
+(seq "roygbv")
+clj꞉aoc.day02꞉> 
+(seq "roygbv")
+clj꞉aoc.day02꞉> 
+(map pattern (seq "roygbv"))
+clj꞉aoc.day02꞉> 
+(map pattern (seq "gbv"))
+clj꞉aoc.day02꞉> 
+(map pattern (seq "gbvroy"))
+clj꞉aoc.day02꞉> 
+(mod (- (2 4) 6))
+clj꞉aoc.day02꞉> 
+(mod ((- 2 4) 6))
+clj꞉aoc.day02꞉> 
+(- 2 4)
+clj꞉aoc.day02꞉> 
+(mod (- 2 4) 6)
+clj꞉aoc.day02꞉> 
+(mod (- 2 4) 6)
+clj꞉aoc.day02꞉> 
+(mod (- 4 2) 6)
+clj꞉aoc.day02꞉> 
+(mod (- 4 1) 6)
+clj꞉aoc.day02꞉> 
+5
+clj꞉aoc.day02꞉> 
+(mod (- 4 4) 6)
+clj꞉aoc.day02꞉> 
+(mod (- 4 5) 6)
+clj꞉aoc.day02꞉> 
+(mod (- 4 6) 6)
+clj꞉aoc.day02꞉> 
+(mod (- 4 3) 6)
+clj꞉aoc.day02꞉> 
+(def response (mod (- (pattern finish-point) (pattern start-point)) 6))
+clj꞉aoc.day02꞉> 
+[start-point finish-point]
+clj꞉aoc.day02꞉> 
+(< response 0)
+clj꞉aoc.day02꞉> 
+(robot-movement \r \g)
+clj꞉aoc.day02꞉> 
+(let response (mod (- (pattern finish-point) (pattern start-point)) 6))
+clj꞉aoc.day02꞉> 
+(robot-movement \r \g)
+clj꞉aoc.day02꞉> 
+(defn robot-movement [start-point finish-point]
+  (let response (mod (- (pattern finish-point) (pattern start-point)) 6))
+  (if (== response 0)
+    (+ response 6)
+    response))
+clj꞉aoc.day02꞉> 
+(robot-movement \r \g)
+clj꞉aoc.day02꞉> 
+(defn robot-movement [start-point finish-point]
+  (let [response (mod (- (pattern finish-point) (pattern start-point)) 6)]
+    (if (== response 0)
+      (+ response 6)
+      response)))
+clj꞉aoc.day02꞉> 
+(robot-movement \r \g)
+clj꞉aoc.day02꞉> 
+(robot-movement \v \v)
+clj꞉aoc.day02꞉> 
+(robot-movement \v \b)
+clj꞉aoc.day02꞉> 
+(cons r [input])
+clj꞉aoc.day02꞉> 
+(cons r input)
+clj꞉aoc.day02꞉> 
+(cons \r input)
+clj꞉aoc.day02꞉> 
+(reduce + (map #(robot-movement (first %) (second %)) (partition 2 1 input)))
+clj꞉aoc.day02꞉> 
+(def pair-input (partition 2 1 input))
+clj꞉aoc.day02꞉> 
+(map robot-movement (map first pair-input) (map second pair-input))
+clj꞉aoc.day02꞉> 
+(take 1 pair-input)
+clj꞉aoc.day02꞉> 
+(def first-pair (take 1 pair-input))
+clj꞉aoc.day02꞉> 
+first-pair
+clj꞉aoc.day02꞉> 
+(apply + (map #(robot-movement (first %) (second %)) pair-input))
+clj꞉aoc.day02꞉> 
+(def pair-input (partition 2 1 input))
+clj꞉aoc.day02꞉> 
+(apply + (map #(robot-movement (first %) (second %)) pair-input))
+clj꞉aoc.day02꞉> 
+(map robot-movement (map first pair-input) (map second pair-input))
+clj꞉aoc.day02꞉> 
+(reduce + (map #(robot-movement (first %) (second %)) (partition 2 1 input)))
+clj꞉aoc.day02꞉> 
+(map #(robot-movement (first %) (second %)) pair-input)
+clj꞉aoc.day02꞉> 
+(def input ((cons \r input) slurp "inputs/day02.txt"))
+clj꞉aoc.day02꞉> 
+(cons \r (def input (slurp "inputs/day02.txt")))
+clj꞉aoc.day02꞉> 
+(cons \r (def input (slurp "inputs/day02.txt")))
+clj꞉aoc.day02꞉> 
+(def input (cons \r(slurp "inputs/day02.txt")))
+clj꞉aoc.day02꞉> 
+(def pair-input (partition 2 1 input))
+clj꞉aoc.day02꞉> 
+(map #(robot-movement (first %) (second %)) pair-input)
+clj꞉aoc.day02꞉> 
+(apply + (map #(robot-movement (first %) (second %)) pair-input))
+clj꞉aoc.day02꞉> 
+(map #(robot-movement (first %) (second %)) pair-input)
+clj꞉aoc.day02꞉> 
+(apply + (map #(robot-movement (first %) (second %)) pair-input))
+clj꞉aoc.day02꞉> 
+(+ (map #(robot-movement (first %) (second %)) pair-input))
+clj꞉aoc.day02꞉> 
+(map + (map #(robot-movement (first %) (second %)) pair-input))
+clj꞉aoc.day02꞉> 
+(apply + (map #(robot-movement (first %) (second %)) pair-input))
+clj꞉aoc.day02꞉> 
+(apply + [(map #(robot-movement (first %) (second %)) pair-input)])
+clj꞉aoc.day02꞉> 
+(apply + (map #(robot-movement (first %) (second %)) pair-input))
+clj꞉aoc.day02꞉> 
+(map #(robot-movement (first %) (second %)) pair-input)
+clj꞉aoc.day02꞉> 
+(some nil? (map #(robot-movement (first %) (second %)) pair-input))
+clj꞉aoc.day02꞉> 
+(def input (cons \r (remove #{\newline \return} (slurp "inputs/day02.txt"))))
+clj꞉aoc.day02꞉> 
+(def pair-input (partition 2 1 input))
+clj꞉aoc.day02꞉> 
+(def total-movement
+  (apply + (map #(robot-movement (first %) (second %)) pair-input)))
+clj꞉aoc.day02꞉> 
+(map #(robot-movement (first %) (second %)) pair-input)
+clj꞉aoc.day02꞉> 
+(def total-movement
+  (apply + (map #(robot-movement (first %) (second %)) pair-input)))
+clj꞉aoc.day02꞉> 
+total-movement
+clj꞉aoc.day02꞉> 
+(sort-by val < (frequencies (map #(robot-movement (first %) (second %)) pair-input)))
+clj꞉aoc.day02꞉> 
+(seq "roygbv")
+clj꞉aoc.day02꞉> 
+(map #(robot-movement (first %) (second %)) pair-input)
+clj꞉aoc.day02꞉> 
+(def input (cons \r (remove #{\newline \return} (slurp "inputs/day02.txt"))))
+clj꞉aoc.day02꞉> 
+input
+clj꞉aoc.day02꞉> 
+(sort-by val < (frequencies input))
+clj꞉aoc.day02꞉> 
+(sort-by val < (frequencies input))
+clj꞉aoc.day02꞉> 
+(sort-by val >  input)
+clj꞉aoc.day02꞉> 
+["r" "o" "y" "g" "b" "v"]
+clj꞉aoc.day02꞉> 
+(sort-by ["r" "o" "y" "g" "b" "v"])
+clj꞉aoc.day02꞉> 
+(sort-by ["r" "o" "y" "g" "b" "v"] input)
+clj꞉aoc.day02꞉> 
+(sort-by pattern input)
+clj꞉aoc.day02꞉> 
+(def long-pattern {\r 1 \o 6 \y 5 \g 4 \b 3 \v 2})
+clj꞉aoc.day02꞉> 
+(sort-by long-pattern input)
+clj꞉aoc.day02꞉> 
+long-pattern
+clj꞉aoc.day02꞉> 
+(sort-by long-pattern ["vrvbvg"])
+clj꞉aoc.day02꞉> 
+(sort-by long-pattern ["v" "r" "v" "b" "v" "g"])
+clj꞉aoc.day02꞉> 
+(def test ["v" "r" "v" "b" "v" "g"])
+clj꞉aoc.day02꞉> 
+(sort-by long-pattern test)
+clj꞉aoc.day02꞉> 
+(sort-by long-pattern (map test))
+clj꞉aoc.day02꞉> 
+(def long-pattern {"r" 1 "o" 6 "y" 5 "g" 4 "b" 3 "v" 2})
+clj꞉aoc.day02꞉> 
+(def test ["v" "r" "v" "b" "v" "g"])
+clj꞉aoc.day02꞉> 
+(sort-by long-pattern (map test))
+clj꞉aoc.day02꞉> 
+(sort-by long-pattern test)
+clj꞉aoc.day02꞉> 
+(def test "groovyyoyo")
+clj꞉aoc.day02꞉> 
+(sort-by long-pattern test)
+clj꞉aoc.day02꞉> 
+(apply str (sort-by long-pattern "groovyyoyo"))
+clj꞉aoc.day02꞉> 
+(def long-pattern {\r 1 \o 6 \y 5 \g 4 \b 3 \v 2})
+clj꞉aoc.day02꞉> 
+(apply str (sort-by long-pattern "groovyyoyo"))
+clj꞉aoc.day02꞉> 
+(apply str (sort-by long-pattern "roygbvroygbvroygbv"))
+clj꞉aoc.day02꞉> 
+(def pair-long-input (apply str (sort-by long-pattern input)))
+clj꞉aoc.day02꞉> 
+pair-long-inputpair-long-input
+clj꞉aoc.day02꞉> 
+
+(def total-long-movement
+  (apply + (map #(robot-movement (first %) (second %)) pair-long-input)))
+clj꞉aoc.day02꞉> 
+(def long-input (apply str (sort-by long-pattern input)))
+clj꞉aoc.day02꞉> 
+(def long-pair-input (partition 2 1 input))
+clj꞉aoc.day02꞉> 
+(def long-pair-input (partition 2 1 long-input))
+clj꞉aoc.day02꞉> 
+(def total-long-movement
+  (apply + (map #(robot-movement (first %) (second %)) long-pair-input)))
+clj꞉aoc.day02꞉> 
+total-long-movement
+clj꞉aoc.day02꞉> 
