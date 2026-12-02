@@ -1,0 +1,122 @@
+; This is the Calva REPL Window.
+; It's just a file, really, with some special treatment from Calva.
+; Use it as a REPL input prompt if you like. (When the REPL is connected.)
+; TIPS: The keyboard shortcut `ctrl+alt+o r` shows and focuses this window
+; Please see https://calva.io/repl-window/ for more info.
+; Happy coding! ♥️
+
+; TIPS: As with any Clojure file when the REPL is connected:
+; - `alt+enter` evaluates the current top level form.
+; - `ctrl+enter` evaluates the current form.
+; Special for this file:
+; - `alt+up` and `alt+down` traverse up and down the REPL command history
+;    when the cursor is after the last contents at the prompt
+; 
+; See also the Calva Inspector: https://calva.io/inspector/
+
+(when-let [requires (resolve 'clojure.main/repl-requires)] (clojure.core/apply clojure.core/require @requires))
+clj꞉user꞉> 
+(+ 1 2)
+clj꞉user꞉> 
+(+ 1 2)
+clj꞉user꞉> 
+(when-let [requires (resolve 'clojure.main/repl-requires)] (clojure.core/apply clojure.core/require @requires))
+clj:2꞉user꞉> 
+c
+clj꞉aoc.day01꞉> 
+(frequencies ["a" "b" ])
+clj꞉aoc.day01꞉> 
+(frequencies ["a" "b" "a"])
+clj꞉aoc.day01꞉> 
+(sort-by val > {:x 1 :y 5 :z 3})
+clj꞉aoc.day01꞉> 
+(sort-by val < {:x 1 :y 5 :z 3})
+clj꞉aoc.day01꞉> 
+(take 2 [10 20 30])
+clj꞉aoc.day01꞉> 
+(take 1 [10 20 30])
+clj꞉aoc.day01꞉> 
+(take 1 [10 20 30])
+clj꞉aoc.day01꞉> 
+(take 1 [10 20 30])
+clj꞉aoc.day01꞉> 
+(apply * [2 3 4])
+clj꞉aoc.day01꞉> 
+(parse-long "42")
+clj꞉aoc.day01꞉> 
+(* (parse-long "6") (parse-long "7"))
+clj꞉aoc.day01꞉> 
+(* (parse-long "6") (parse-long "7"))
+clj꞉aoc.day01꞉> 
+(def input (slurp "inputs/day01.txt"))
+clj꞉aoc.day01꞉> 
+(count input)
+clj꞉aoc.day01꞉> 
+(subs input 0 20)
+clj꞉aoc.day01꞉> 
+(count (str/split-lines input))
+clj꞉aoc.day01꞉> 
+(frequencies list)
+clj꞉aoc.day01꞉> 
+(frequencies [list])
+clj꞉aoc.day01꞉> 
+(def example list)
+clj꞉aoc.day01꞉> 
+(def example input)
+clj꞉aoc.day01꞉> 
+(def str/split-lines input)
+clj꞉aoc.day01꞉> 
+(map (parse-long input))
+clj꞉aoc.day01꞉> 
+(def str/split-lines input)
+clj꞉aoc.day01꞉> 
+(def input (slurp "inputs/day01.txt"))
+clj꞉aoc.day01꞉> 
+(def str/split-lines input)
+clj꞉aoc.day01꞉> 
+(def input (slurp "inputs/day01.txt"))
+clj꞉aoc.day01꞉> 
+(def str/split-lines input)
+clj꞉aoc.day01꞉> 
+(map (str/split-lines input))
+clj꞉aoc.day01꞉> 
+(def int_input (map (str/split-lines input)))
+clj꞉aoc.day01꞉> 
+(frequencies int_input)
+clj꞉aoc.day01꞉> 
+(def int_input parse-long (map (str/split-lines input)))
+clj꞉aoc.day01꞉> 
+(def int_input (parse-long) (map (str/split-lines input)))
+clj꞉aoc.day01꞉> 
+(def int-input map parse-long (str/split-lines input))
+clj꞉aoc.day01꞉> 
+(def int-input (map parse-long (str/split-lines input)))
+clj꞉aoc.day01꞉> 
+(frequencies int-input)
+clj꞉aoc.day01꞉> 
+(sort-by val > (frequencies int-input))
+clj꞉aoc.day01꞉> 
+(take 3 (sort-by val > (frequencies int-input)))
+clj꞉aoc.day01꞉> 
+(take 3 (sort-by val > (frequencies int-input)))
+clj꞉aoc.day01꞉> 
+(apply * (take 3 (sort-by val > (frequencies int-input))))
+clj꞉aoc.day01꞉> 
+(def int-input (map key ((map parse-long (str/split-lines input)))))
+clj꞉aoc.day01꞉> 
+(def int-input (map parse-long (str/split-lines input)))
+clj꞉aoc.day01꞉> 
+(map key int-input)
+clj꞉aoc.day01꞉> 
+(map key [int-input])
+clj꞉aoc.day01꞉> 
+(map key (take 3 (sort-by val > (frequencies int-input))))
+clj꞉aoc.day01꞉> 
+(apply * (map key (take 3 (sort-by val > (frequencies int-input)))))
+clj꞉aoc.day01꞉> 
+(def answer-part-1 (apply * (map key (take 3 (sort-by val > (frequencies int-input))))))
+clj꞉aoc.day01꞉> 
+(def answer-part-2 (apply * (map key (take 3 (sort-by val < (frequencies int-input))))))
+clj꞉aoc.day01꞉> 
+(println answer-part-1 answer-part-2)
+clj꞉aoc.day01꞉> 
