@@ -1,1 +1,6 @@
 inputs/
+.clj-kondo/.cache
+.lsp/.cache
+.cpcache/
+.calva/
+.nrepl-port
